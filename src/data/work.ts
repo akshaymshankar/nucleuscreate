@@ -168,172 +168,8 @@ export const motionGraphics: WorkVideo[] = [
   },
 ];
 
-// AI video samples. Compressed 720p copies of the files in the "AI Videos" Drive folder,
-// stored in public/work/ai. The first six show by default; the rest sit behind "Show all".
-export const aiVideo: WorkVideo[] = [
-  {
-    id: "sapphire-wedding",
-    show: "Sapphire Events",
-    format: "Brand film",
-    work: "A destination wedding film by the sea, with AI guests and decor that look real, made without a single day on location",
-    src: "/work/ai/sapphire-wedding.mp4",
-    poster: "/work/ai/sapphire-wedding.jpg",
-    vertical: true,
-  },
-  {
-    id: "arka-collection",
-    show: "Arka Fine Jewels",
-    format: "Product ad",
-    work: "Solitaire rings catching the light in close-up, the kind of shot that usually needs a macro studio day",
-    src: "/work/ai/arka-collection.mp4",
-    poster: "/work/ai/arka-collection.jpg",
-    vertical: true,
-  },
-  {
-    id: "lord-milano-riyadh",
-    show: "Lord Milano",
-    format: "Product ad",
-    work: "A luxury perfume film set in Riyadh at night, made fully with AI and finished with rich colour",
-    src: "/work/ai/lord-milano-riyadh.mp4",
-    poster: "/work/ai/lord-milano-riyadh.jpg",
-    vertical: true,
-  },
-  {
-    id: "world-of-oud-explainer",
-    show: "World of Oud",
-    format: "Brand film",
-    work: "The story of oud, from the resin in the tree to the bottle on the shelf",
-    src: "/work/ai/world-of-oud-explainer.mp4",
-    poster: "/work/ai/world-of-oud-explainer.jpg",
-    vertical: true,
-  },
-  {
-    id: "nemari-vanity",
-    show: "Nemari",
-    format: "Product ad",
-    work: "A close look at a handmade leather vanity case: the stitching, the gold clasps and the trays inside",
-    src: "/work/ai/nemari-vanity.mp4",
-    poster: "/work/ai/nemari-vanity.jpg",
-    vertical: true,
-  },
-  {
-    id: "thetabody-detox",
-    show: "Thetabody",
-    format: "Product ad",
-    work: "A skincare ad that shows the charcoal mask cleaning deep into the pores, with close-up AI shots of the skin",
-    src: "/work/ai/thetabody-detox.mp4",
-    poster: "/work/ai/thetabody-detox.jpg",
-    vertical: true,
-  },
-  {
-    id: "woo-concept-4",
-    show: "World of Oud",
-    format: "Product ad",
-    work: "Arabian Oud gift set",
-    src: "/work/ai/woo-concept-4.mp4",
-    poster: "/work/ai/woo-concept-4.jpg",
-    vertical: true,
-  },
-  {
-    id: "aroma-hairmask",
-    show: "Aroma",
-    format: "Product ad",
-    work: "A hair mask ad for Reels and TikTok, with close-ups of the ingredients and soft, shiny hair",
-    src: "/work/ai/aroma-hairmask.mp4",
-    poster: "/work/ai/aroma-hairmask.jpg",
-    vertical: true,
-  },
-  {
-    id: "scalpcare",
-    show: "ScalpCare",
-    format: "Product ad",
-    work: "A haircare ad that walks through the problem, the product and the offer, with AI models that look real",
-    src: "/work/ai/scalpcare.mp4",
-    poster: "/work/ai/scalpcare.jpg",
-    vertical: true,
-  },
-  {
-    id: "arka-solitaire",
-    show: "Arka Fine Jewels",
-    format: "Product ad",
-    work: "Solitaire rings catching the light in close-up, the kind of shot that usually needs a macro studio day",
-    src: "/work/ai/arka-solitaire.mp4",
-    poster: "/work/ai/arka-solitaire.jpg",
-    vertical: true,
-  },
-  {
-    id: "sapphire-concept-2",
-    show: "Sapphire Events",
-    format: "Brand film",
-    work: "Wedding concept, second film",
-    src: "/work/ai/sapphire-concept-2.mp4",
-    poster: "/work/ai/sapphire-concept-2.jpg",
-    vertical: true,
-  },
-  {
-    id: "lord-milano-hook",
-    show: "Lord Milano",
-    format: "Hook",
-    work: "Opening hook for a fragrance ad",
-    src: "/work/ai/lord-milano-hook.mp4",
-    poster: "/work/ai/lord-milano-hook.jpg",
-    vertical: true,
-  },
-  {
-    id: "srm-hologram",
-    show: "SRM",
-    format: "Product ad",
-    work: "A 3D hologram on the side of a van driving through the city at night, made with AI and 3D",
-    src: "/work/ai/srm-hologram.mp4",
-    poster: "/work/ai/srm-hologram.jpg",
-    vertical: true,
-  },
-  {
-    id: "srm-projection-2",
-    show: "SRM",
-    format: "Product ad",
-    work: "Van advertising for a laundry brand",
-    src: "/work/ai/srm-projection-2.mp4",
-    poster: "/work/ai/srm-projection-2.jpg",
-    vertical: true,
-  },
-  {
-    id: "autohub-corvette",
-    show: "AutoHub",
-    format: "Product ad",
-    work: "A Corvette and a Camry side by side. Real car footage mixed with AI race scenes, with Arabic subtitles",
-    src: "/work/ai/autohub-corvette.mp4",
-    poster: "/work/ai/autohub-corvette.jpg",
-    vertical: true,
-  },
-  {
-    id: "autohub-cinematic",
-    show: "AutoHub",
-    format: "Product ad",
-    work: "A fast car commercial: real tracking shots mixed with AI speed effects, with Arabic on-screen text",
-    src: "/work/ai/autohub-cinematic.mp4",
-    poster: "/work/ai/autohub-cinematic.jpg",
-    vertical: true,
-  },
-  {
-    id: "thetabody-captions",
-    show: "Thetabody",
-    format: "Product ad",
-    work: "Skincare ad with captions",
-    src: "/work/ai/thetabody-captions.mp4",
-    poster: "/work/ai/thetabody-captions.jpg",
-    vertical: true,
-  },
-  {
-    id: "woo-tester-kit",
-    show: "World of Oud",
-    format: "Product ad",
-    work: "A fast vertical ad for a fragrance tester kit, made for TikTok and Meta",
-    src: "/work/ai/woo-tester-kit.mp4",
-    poster: "/work/ai/woo-tester-kit.jpg",
-    vertical: true,
-  },
-];
+// AI video samples were removed on 27 Nov 2026 while the AI video page is revamped.
+// They are saved in the git tag backup/ai-video-page-2026-11-27 (see RESTORE.md in the backup folder).
 
 // Homepage: a few picks per service, each tab linking to that service's page for the rest.
 export const homeWorkTabs: WorkTab[] = [
@@ -350,27 +186,11 @@ export const homeWorkTabs: WorkTab[] = [
     more: { label: "See all motion graphics", to: "/motion-graphics" },
   },
   {
-    id: "ai",
-    label: "AI video",
-    videos: aiVideo.slice(0, 3),
-    more: { label: "See all AI video", to: "/services/ai-video-strategy" },
-  },
-  {
     id: "clipping",
     label: "Clipping",
     videos: shorts,
     more: { label: "See all clipping", to: "/clipping" },
   },
-];
-
-const ai = (...ids: string[]) => ids.map((id) => aiVideo.find((v) => v.id === id)!).filter(Boolean);
-
-export const aiWorkTabs: WorkTab[] = [
-  { id: "all", label: "All work", videos: aiVideo },
-  { id: "beauty", label: "Beauty and haircare", videos: ai("thetabody-detox", "scalpcare", "aroma-hairmask", "thetabody-captions") },
-  { id: "fragrance", label: "Fragrance and oud", videos: ai("lord-milano-riyadh", "world-of-oud-explainer", "woo-tester-kit", "woo-concept-4", "lord-milano-hook") },
-  { id: "jewellery", label: "Jewellery and fashion", videos: ai("arka-solitaire", "arka-collection", "nemari-vanity") },
-  { id: "auto-events", label: "Auto, events and outdoor", videos: ai("autohub-corvette", "autohub-cinematic", "sapphire-wedding", "sapphire-concept-2", "srm-hologram", "srm-projection-2") },
 ];
 
 export const motionWorkTabs: WorkTab[] = [{ id: "motion", label: "Motion graphics", videos: motionGraphics }];

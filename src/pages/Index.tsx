@@ -113,12 +113,12 @@ export default function Index() {
         <Section id="services">
           <SectionHeading
             eyebrow="What we do"
-            title="Four services. One studio."
+            title="Three services. One studio."
             description="Pick the one you need, or combine them. Each has its own page with samples."
           >
             <CtaLink href={CALENDLY_URL} variant="soft" className="self-start sm:self-auto">Book a call</CtaLink>
           </SectionHeading>
-          <div className="mt-10 grid gap-3 md:grid-cols-2">
+          <div className={`mt-10 grid gap-3 md:grid-cols-2 ${services.length === 3 ? "lg:grid-cols-3" : ""}`}>
             {services.map((s) => (
               <ServiceCard key={s.to} service={s} />
             ))}
@@ -130,7 +130,7 @@ export default function Index() {
             <div>
               <h3 className="font-heading text-xl font-semibold tracking-tight">For agencies</h3>
               <p className="mt-1 text-neutral-600">
-                All four services, white-label. The same editors every time, never client-facing.
+                All our services, white-label. The same editors every time, never client-facing.
               </p>
             </div>
             <ArrowUpRight className="h-5 w-5 shrink-0 text-neutral-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

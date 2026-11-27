@@ -5,9 +5,11 @@ export type Service = {
   text: string; // longer line for the homepage card
   to: string;
   image: string;
+  // Hidden services stay out of the nav, the footer and the homepage cards.
+  hidden?: boolean;
 };
 
-export const services: Service[] = [
+const allServices: Service[] = [
   {
     title: "Podcast editing",
     short: "Full episodes, teasers and thumbnails",
@@ -27,7 +29,10 @@ export const services: Service[] = [
     short: "Product ads and brand films",
     text: "Product ads and brand films made with AI and finished by our editors.",
     to: "/services/ai-video-strategy",
-    image: "/posters/sapphire-events.jpg",
+    // Hidden 27 Nov 2026 while the AI video page is revamped. Its image was
+    // "/posters/sapphire-events.jpg" (saved in the backup). Restore both to bring it back.
+    image: "",
+    hidden: true,
   },
   {
     title: "Clipping",
@@ -37,3 +42,5 @@ export const services: Service[] = [
     image: "https://i.ytimg.com/vi/t8vLk50R4kw/maxresdefault.jpg",
   },
 ];
+
+export const services = allServices.filter((s) => !s.hidden);

@@ -24,10 +24,12 @@ const routes = {
     description: "Shorts, Reels and TikToks cut from your long-form, with captions and hooks. 48-hour turnaround from a fixed team working US and UK hours.",
     image: "/og/clipping.jpg",
   },
+  // Holding page while the AI video page is revamped (27 Nov 2026). The original entry was:
+  // title "Nucleus Productions | AI video for brands", description "We plan, script and make AI and
+  // hybrid videos for brands. See the work and book a 30 minute call.", image "/og/ai-video.jpg".
   "/services/ai-video-strategy": {
-    title: "Nucleus Productions | AI video for brands",
-    description: "We plan, script and make AI and hybrid videos for brands. See the work and book a 30 minute call.",
-    image: "/og/ai-video.jpg",
+    title: "AI video | Nucleus",
+    description: "We're refreshing our AI video showcase. New work coming soon.",
   },
   "/case-studies/breaking-money": {
     title: "Breaking Money case study: 0 to 100K followers in under 6 months | Nucleus",
