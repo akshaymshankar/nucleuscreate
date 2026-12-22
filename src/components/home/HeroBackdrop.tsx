@@ -7,11 +7,11 @@ import WaveBackground from "@/components/site/WaveBackground";
 type Floater = { id: string; vertical?: boolean; style: React.CSSProperties; delay: string };
 
 const floaters: Floater[] = [
-  { id: "BQ3BwE7kSLI", style: { left: "2.5%", top: "17%", width: 230, rotate: "-4deg" }, delay: "0s" },
+  { id: "R8rRqHxmOgA", style: { left: "2.5%", top: "17%", width: 230, rotate: "-4deg" }, delay: "0s" },
   { id: "nFeTjz0TEtg", vertical: true, style: { left: "13%", top: "39%", width: 116, rotate: "3deg" }, delay: "-3s" },
   { id: "3izP_TK6CLc", style: { left: "3.5%", top: "63%", width: 196, rotate: "2deg" }, delay: "-6s" },
   { id: "nAQunPzAmDk", vertical: true, style: { right: "12.5%", top: "15%", width: 110, rotate: "-3deg" }, delay: "-2s" },
-  { id: "sQE1R-Hyq4k", style: { right: "2.5%", top: "36%", width: 226, rotate: "4deg" }, delay: "-5s" },
+  { id: "lWkJxNutQmQ", style: { right: "2.5%", top: "36%", width: 226, rotate: "4deg" }, delay: "-5s" },
   { id: "Rwqh3gk7Y1g", vertical: true, style: { right: "9%", top: "61%", width: 118, rotate: "-2deg" }, delay: "-8s" },
 ];
 

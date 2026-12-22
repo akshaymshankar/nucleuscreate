@@ -47,7 +47,8 @@ export const channels: Channel[] = [
 ];
 
 // ---------- Long-form work ----------
-// TODO: Anush to confirm Nucleus worked on each of these before launch (picked by views on 21 Dec 2026).
+// TODO: Anush to confirm Nucleus worked on the rest (picked by views on 21 Dec 2026).
+// The Atlys video was removed on 22 Dec 2026; Atlys stays in the client names.
 
 export type Video = {
   youtubeId: string;
@@ -57,11 +58,12 @@ export type Video = {
 };
 
 export const longForm: Video[] = [
-  { youtubeId: "BQ3BwE7kSLI", title: "If You're Ambitious But Lazy, Please Watch This", channel: "tharun", views: 462_877 }, // verify
+  // Tharun Kumar documentaries, picked by Anush on 22 Dec 2026.
+  { youtubeId: "lWkJxNutQmQ", title: "What Happens If You Masturbate For 14 Years?", channel: "tharun", views: 774_677 }, // verify
+  { youtubeId: "R8rRqHxmOgA", title: "I'm Losing My Hair At 24.", channel: "tharun", views: 599_173 }, // verify
+  { youtubeId: "MEOyNBGgMyU", title: "I found out I have ADHD.", channel: "tharun", views: 481_451 }, // verify
   { youtubeId: "-DDrU-43nBs", title: "The Art of Making ₹1,00,000/Month", channel: "tharun", views: 385_858 }, // verify
-  { youtubeId: "hYnPIEVZbV8", title: "How I Made ₹10 Crore INR At Age 25", channel: "tharun", views: 332_840 }, // verify
   { youtubeId: "3izP_TK6CLc", title: "The Dark Side of MGR Chennai Central? (In Tamil)", channel: "breaking-money", views: 264_844 }, // verify
-  { youtubeId: "sQE1R-Hyq4k", title: "5 Insanely Cheap International Trips from India (This Winter!)", channel: "atlys", views: 191_540 }, // verify
   { youtubeId: "lpjZGv5mXBI", title: "Repair & Clean Your Gut Naturally", channel: "1morep", views: 115_832 }, // verify
   { youtubeId: "Nhm2ZaML1Ho", title: "Samsung Is Coming For Apple!", channel: "growthx", views: 103_639 }, // verify
   { youtubeId: "zpdUVwR815s", title: "How To Boost Testosterone Naturally (in 4 steps)", channel: "1morep", views: 92_487 }, // verify
