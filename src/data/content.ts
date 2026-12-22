@@ -49,6 +49,7 @@ export const channels: Channel[] = [
 // ---------- Long-form work ----------
 // TODO: Anush to confirm Nucleus worked on the rest (picked by views on 21 Dec 2026).
 // The Atlys video was removed on 22 Dec 2026; Atlys stays in the client names.
+// Only videos with 100K+ views are shown (decided 22 Dec 2026). The first one is shown large.
 
 export type Video = {
   youtubeId: string;
@@ -66,9 +67,6 @@ export const longForm: Video[] = [
   { youtubeId: "3izP_TK6CLc", title: "The Dark Side of MGR Chennai Central? (In Tamil)", channel: "breaking-money", views: 264_844 }, // verify
   { youtubeId: "lpjZGv5mXBI", title: "Repair & Clean Your Gut Naturally", channel: "1morep", views: 115_832 }, // verify
   { youtubeId: "Nhm2ZaML1Ho", title: "Samsung Is Coming For Apple!", channel: "growthx", views: 103_639 }, // verify
-  { youtubeId: "zpdUVwR815s", title: "How To Boost Testosterone Naturally (in 4 steps)", channel: "1morep", views: 92_487 }, // verify
-  { youtubeId: "IxRpXtWISzI", title: "Why Tamil Nadu Can't Build an Airport Forever (And How It Can)", channel: "breaking-money", views: 79_544 }, // verify
-  { youtubeId: "XBN_Cuklr98", title: "Why Chennai Couldn't Become Bengaluru Forever?", channel: "breaking-money", views: 76_522 }, // verify
 ];
 
 // ---------- Short-form work ----------
@@ -97,7 +95,6 @@ export const shortForm: Short[] = [
   },
   { youtubeId: "Rwqh3gk7Y1g", title: "Why 99% AI Startups Will Die?", channel: "growthx", views: 859_278, platform: "YouTube" }, // verify
   { youtubeId: "_FzuCJVqf-0", title: "How This Man Built a 600Cr Health D2C Giant?", channel: "growthx", views: 659_962, platform: "YouTube" }, // verify
-  { youtubeId: "NyMtx5l0kWY", title: "Check This Before Touching Any Hotel Mini Bar!", channel: "breaking-money", views: 49_056, platform: "YouTube" }, // verify
 ];
 
 // ---------- Infinite Loops ----------

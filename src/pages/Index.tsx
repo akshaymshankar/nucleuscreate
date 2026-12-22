@@ -117,9 +117,10 @@ function Work() {
         <div className="min-w-0 lg:col-span-8">
           <h3 className="mb-5 text-sm font-medium uppercase tracking-[0.12em] text-nc-muted">Long form</h3>
           <ul className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2">
-            {longForm.map((v) => (
-              <Reveal as="li" key={v.youtubeId}>
-                <LongCard video={v} />
+            {longForm.map((v, i) => (
+              // With an odd number of videos, the first one spans both columns so the grid stays even.
+              <Reveal as="li" key={v.youtubeId} className={i === 0 && longForm.length % 2 ? "sm:col-span-2" : ""}>
+                <LongCard video={v} large={i === 0 && longForm.length % 2 === 1} />
               </Reveal>
             ))}
           </ul>
@@ -142,7 +143,7 @@ function Work() {
   );
 }
 
-function LongCard({ video }: { video: Video }) {
+function LongCard({ video, large = false }: { video: Video; large?: boolean }) {
   const ch = channelOf(video.channel);
   return (
     <a href={yt(video.youtubeId)} target="_blank" rel="noopener noreferrer" className="group block">
@@ -158,7 +159,7 @@ function LongCard({ video }: { video: Video }) {
         />
         <PlayBadge />
       </div>
-      <p className="mt-3 line-clamp-2 text-[17px] font-medium leading-snug">{video.title}</p>
+      <p className={`mt-3 line-clamp-2 font-medium leading-snug ${large ? "text-xl sm:text-2xl" : "text-[17px]"}`}>{video.title}</p>
       <p className="mt-1 text-[15px] text-nc-muted">
         <span className="font-semibold text-nc-ink">{compact(video.views)} views</span> · {ch?.name}
       </p>
