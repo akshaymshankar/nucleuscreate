@@ -8,12 +8,14 @@ export default function ScrollManager() {
   useEffect(() => {
     if (hash) {
       const id = hash.slice(1);
-      // Wait a frame so lazily rendered sections exist before we measure them.
-      const frame = requestAnimationFrame(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      return () => cancelAnimationFrame(frame);
+      const go = () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Scroll once the section exists, then again after images above it have had time to load.
+      const frame = requestAnimationFrame(go);
+      const later = window.setTimeout(go, 400);
+      return () => {
+        cancelAnimationFrame(frame);
+        clearTimeout(later);
+      };
     }
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname, hash]);

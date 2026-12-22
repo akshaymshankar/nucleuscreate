@@ -1,24 +1,20 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import SiteFooter from "@/components/home/SiteFooter";
+import SiteNav from "@/components/home/SiteNav";
+import { btn, wrap } from "@/components/home/ui";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
-      </div>
+    <div className="flex min-h-screen flex-col bg-nc-bg font-sans text-nc-ink antialiased">
+      <SiteNav />
+      <main className={`${wrap} flex flex-1 flex-col justify-center pb-24 pt-40`}>
+        <p className="text-sm font-medium text-nc-accent">404</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">This page doesn't exist.</h1>
+        <Link to="/" className={`${btn.dark} mt-9 self-start`}>
+          Go to the homepage
+        </Link>
+      </main>
+      <SiteFooter />
     </div>
   );
-};
-
-export default NotFound;
+}

@@ -14,10 +14,23 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['"Switzer"', '"Inter"', 'sans-serif'],
-        body: ['"Inter"', 'sans-serif'],
+        // One font across the site, set in src/theme.css.
+        sans: ["var(--nc-font)"],
+        heading: ["var(--nc-font)"],
+        body: ["var(--nc-font)"],
       },
       colors: {
+        // Nucleus theme colours, defined in src/theme.css.
+        nc: {
+          bg: "var(--nc-bg)",
+          soft: "var(--nc-soft)",
+          line: "var(--nc-line)",
+          ink: "var(--nc-ink)",
+          muted: "var(--nc-muted)",
+          accent: "var(--nc-accent)",
+          "accent-soft": "var(--nc-accent-soft)",
+          dark: "var(--nc-dark)",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

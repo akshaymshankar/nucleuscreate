@@ -8,37 +8,12 @@ import { fileURLToPath } from "node:url";
 
 const SITE = "https://nucleuscreate.in";
 
+// The old service pages redirect to the homepage (vercel.json), so only the case study needs its own.
 const routes = {
-  "/podcasts": {
-    title: "Podcast Editing: Full Episodes, Teasers and Shorts | Nucleus",
-    description: "Full episode edit, a teaser and 3 to 5 Shorts every week, plus thumbnails. 3-day turnaround from a fixed team working US and UK hours.",
-    image: "/og/podcasts.jpg",
-  },
-  "/motion-graphics": {
-    title: "Motion Graphics: Explainers, Launch Promos and App Ads | Nucleus",
-    description: "Brand explainers, launch promos and app ads, animated from script to final frame by a fixed team working US and UK hours.",
-    image: "/og/motion-graphics.jpg",
-  },
-  "/clipping": {
-    title: "Clipping: Shorts, Reels and TikToks from Your Long-Form | Nucleus",
-    description: "Shorts, Reels and TikToks cut from your long-form, with captions and hooks. 48-hour turnaround from a fixed team working US and UK hours.",
-    image: "/og/clipping.jpg",
-  },
-  // Holding page while the AI video page is revamped (27 Nov 2026). The original entry was:
-  // title "Nucleus Productions | AI video for brands", description "We plan, script and make AI and
-  // hybrid videos for brands. See the work and book a 30 minute call.", image "/og/ai-video.jpg".
-  "/services/ai-video-strategy": {
-    title: "AI video | Nucleus",
-    description: "We're refreshing our AI video showcase. New work coming soon.",
-  },
   "/case-studies/breaking-money": {
     title: "Breaking Money case study: 0 to 100K followers in under 6 months | Nucleus",
     description: "13.7M Instagram views in the last 90 days, on daily short-form video shot and edited by the Nucleus team.",
     image: "/og/breaking-money.jpg",
-  },
-  "/agencies": {
-    title: "White-Label Video Editing for Agencies | Nucleus",
-    description: "White-label edits, hooks and variations for your clients. 48-hour turnaround, the same editors every time, never client-facing.",
   },
 };
 

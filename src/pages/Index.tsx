@@ -1,183 +1,413 @@
-import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { Link } from "react-router-dom";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { CtaLink } from "@/components/site/Buttons";
-import PodcastAnim from "@/components/site/anim/PodcastAnim";
-import CaseStudies from "@/components/site/CaseStudies";
-import FinalCta from "@/components/site/FinalCta";
-import LogoMarquee from "@/components/site/LogoMarquee";
-import ProcessSteps from "@/components/site/ProcessSteps";
-import { container, lightPage, Section, SectionHeading } from "@/components/site/Section";
-import WaveBackground from "@/components/site/WaveBackground";
-import WorkTabs from "@/components/site/WorkTabs";
-import { services, type Service } from "@/data/services";
-import { homeWorkTabs } from "@/data/work";
+import LeadForm from "@/components/home/LeadForm";
+import SiteFooter from "@/components/home/SiteFooter";
+import HeroBackdrop from "@/components/home/HeroBackdrop";
+import SiteNav from "@/components/home/SiteNav";
+import { btn, Eyebrow, H2, Reveal, wrap } from "@/components/home/ui";
+import {
+  breakingMoney,
+  channels,
+  clients,
+  contact,
+  faqs,
+  hero,
+  infiniteLoops,
+  longForm,
+  process,
+  shortForm,
+  testimonial,
+  type Short,
+  type Video,
+} from "@/data/content";
 import usePageMeta from "@/hooks/use-page-meta";
-import { CALENDLY_URL, DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/site";
+import { compact, floorPlus } from "@/lib/format";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/site";
 
+const channelOf = (id: string) => channels.find((c) => c.id === id);
+const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+
+// Hero numbers, worked out from content.ts so they always match what the page shows.
+const totalViews = [...longForm, ...shortForm].reduce((sum, v) => sum + v.views, 0);
+const totalSubs = channels.reduce((sum, c) => sum + c.subscribers, 0);
 const numbers = [
-  { value: "200+", label: "brands and agencies" },
-  { value: "3-day", label: "turnaround on full episodes" },
-  { value: "5-person", label: "editing team" },
-  { value: "US and UK", label: "hours" },
+  { value: floorPlus(totalViews), label: "views on the videos on this page" },
+  { value: floorPlus(totalSubs), label: "subscribers across the channels we've worked with" },
+  { value: String(channels.length), label: "channels" },
 ];
-
-const faqs = [
-  {
-    q: "Can we hire you for just one service?",
-    a: "Yes. Each service runs on its own, so you can start with podcast editing, motion graphics, AI video or clipping and add another whenever you need it.",
-  },
-  {
-    q: "How fast is the turnaround?",
-    a: "3 days for full podcast episodes and 48 hours for clips, from the moment we have your raw files. Motion graphics and AI video run on a schedule we agree on the call.",
-  },
-  {
-    q: "What do you need from us?",
-    a: "Your recordings or footage in a shared folder, plus any brand assets and notes on how you want it to feel. We take it from there.",
-  },
-  { q: "How do revisions work?", a: "You review each edit in one round. Send your notes together, we make the changes, and you publish." },
-  {
-    q: "Do you work with agencies?",
-    a: "Yes, white-label. We work behind your agency, your clients only ever deal with you, and the same editors stay on your account every time.",
-  },
-  {
-    q: "How much does it cost?",
-    a: "It depends on the service, volume and format. Book a 15-minute call and we'll quote within 24 hours, or start with a free sample.",
-  },
-];
-
-// Animated visuals per service. Services without one yet show their still image in the same panel.
-const visuals: Record<string, ReactNode> = {
-  "/podcasts": <PodcastAnim />,
-};
-
-function ServiceCard({ service }: { service: Service }) {
-  const visual = visuals[service.to];
-  return (
-    <Link to={service.to} className="group flex flex-col rounded-3xl border border-black/[0.08] bg-white p-2.5 transition-colors hover:border-black/20">
-      <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F3]">
-        {visual ? (
-          <div className="w-full max-w-[460px] px-4">{visual}</div>
-        ) : (
-          <img src={service.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-        )}
-      </div>
-      <div className="flex items-start justify-between gap-4 p-4 sm:p-5">
-        <div>
-          <h3 className="font-heading text-xl font-semibold tracking-tight text-neutral-950 sm:text-2xl">{service.title}</h3>
-          <p className="mt-1.5 max-w-md leading-relaxed text-neutral-600">{service.text}</p>
-        </div>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black/[0.05] transition-colors group-hover:bg-neutral-950 group-hover:text-white">
-          <ArrowUpRight className="h-4 w-4" />
-        </span>
-      </div>
-    </Link>
-  );
-}
 
 export default function Index() {
   usePageMeta({ title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, path: "/" });
 
   return (
-    <div className={lightPage}>
-      <Navbar />
+    <div className="min-h-screen bg-nc-bg font-sans text-nc-ink antialiased">
+      <SiteNav overDark />
       <main>
-        <section className="relative overflow-hidden bg-[#050505] text-white">
-          <WaveBackground />
-          {/* Vignette: darkens the edges and fades into the next section. */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_30%,#050505_85%)]" />
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-[#050505]" />
-          <div className={`${container} relative flex min-h-[92svh] flex-col pb-10 pt-36 sm:pt-44`}>
-            <div className="mx-auto flex max-w-4xl flex-1 flex-col items-center text-center">
-              <h1 className="font-heading text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-[4.2rem]">
-                The video studio behind ambitious brands and podcasts.
-              </h1>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
-                Podcast editing, motion graphics, AI video and clipping. One fixed team, working US and UK hours.
-              </p>
-              <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                <CtaLink href={CALENDLY_URL} variant="light">Book a call</CtaLink>
-                <CtaLink href="#work" variant="ghostDark">See our work</CtaLink>
-              </div>
-            </div>
-            <div className="mt-20">
-              <p className="mb-6 text-center text-sm text-white/45">Trusted by 200+ brands and agencies</p>
-              <LogoMarquee />
-            </div>
-          </div>
-        </section>
-
-        <Section id="services">
-          <SectionHeading
-            eyebrow="What we do"
-            title="Three services. One studio."
-            description="Pick the one you need, or combine them. Each has its own page with samples."
-          >
-            <CtaLink href={CALENDLY_URL} variant="soft" className="self-start sm:self-auto">Book a call</CtaLink>
-          </SectionHeading>
-          <div className={`mt-10 grid gap-3 md:grid-cols-2 ${services.length === 3 ? "lg:grid-cols-3" : ""}`}>
-            {services.map((s) => (
-              <ServiceCard key={s.to} service={s} />
-            ))}
-          </div>
-          <Link
-            to="/agencies"
-            className="group mt-3 flex flex-col justify-between gap-3 rounded-3xl border border-black/[0.08] bg-white p-6 transition-colors hover:border-black/20 sm:flex-row sm:items-center sm:p-8"
-          >
-            <div>
-              <h3 className="font-heading text-xl font-semibold tracking-tight">For agencies</h3>
-              <p className="mt-1 text-neutral-600">
-                All our services, white-label. The same editors every time, never client-facing.
-              </p>
-            </div>
-            <ArrowUpRight className="h-5 w-5 shrink-0 text-neutral-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
-        </Section>
-
-        <Section id="work">
-          <SectionHeading eyebrow="Selected work" title="See it before you book it." description="A few picks from each service. Press play on anything below." />
-          <WorkTabs tabs={homeWorkTabs} />
-        </Section>
-
-        <CaseStudies showBreakingMoney />
-
-        <Section id="how">
-          <SectionHeading eyebrow="How it works" title="Three steps. No back and forth." />
-          <ProcessSteps />
-        </Section>
-
-        <section aria-label="By the numbers" className="bg-[#050505] text-white">
-          <div className={`${container} py-24 text-center sm:py-32`}>
-            <h2 className="mx-auto max-w-md font-heading text-3xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.6rem]">Our work, by the numbers.</h2>
-            <dl className="mt-14 grid grid-cols-2 gap-y-12 md:grid-cols-4 md:divide-x md:divide-dashed md:divide-white/15">
-              {numbers.map((n) => (
-                <div key={n.label} className="px-4">
-                  <dd className="font-heading text-3xl font-semibold tracking-tight sm:text-5xl">{n.value}</dd>
-                  <dt className="mt-2 text-sm text-white/55">{n.label}</dt>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        <Section id="faq" narrow>
-          <SectionHeading title="FAQs" align="center" />
-          <Accordion type="single" collapsible className="mt-10 space-y-2">
-            {faqs.map((f) => (
-              <AccordionItem key={f.q} value={f.q} className="rounded-xl border-0 bg-black/[0.04] px-5">
-                <AccordionTrigger className="py-4 text-left text-[15px] font-medium text-neutral-950 hover:no-underline">{f.q}</AccordionTrigger>
-                <AccordionContent className="pb-4 text-[15px] leading-relaxed text-neutral-600">{f.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </Section>
-
-        <FinalCta title="Send us one video. We'll show you what it can become." />
+        <Hero />
+        <Work />
+        <CaseStudy />
+        <Testimonial />
+        <Process />
+        <Faq />
+        <FinalCta />
       </main>
-      <Footer />
+      <SiteFooter />
     </div>
+  );
+}
+
+/* ---------- 2 + 3. Hero, with the numbers and the client names ---------- */
+
+function Hero() {
+  return (
+    <section className="relative isolate overflow-hidden bg-[var(--nc-hero)] text-white">
+      <HeroBackdrop />
+      <div className={`${wrap} relative flex min-h-[100svh] flex-col pb-10 pt-32 sm:pt-36`}>
+        <Reveal className="mx-auto flex max-w-3xl flex-1 flex-col items-center text-center">
+          <p className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm text-[#86efac]">{hero.mission}</p>
+          <h1 className="mt-7 text-[2.7rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-7xl lg:text-[5.1rem]">{hero.headline}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">{hero.sub}</p>
+          <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <a href={contact.calendly} target="_blank" rel="noopener noreferrer" className={btn.light}>
+              Book a call
+            </a>
+            <a href="#work" className={`${btn.light} !bg-white/10 !text-white ring-1 ring-white/20 hover:!bg-white/15`}>
+              See the work
+            </a>
+          </div>
+        </Reveal>
+
+        <dl className="mx-auto mt-20 grid w-full max-w-4xl grid-cols-3 sm:divide-x sm:divide-dashed sm:divide-white/15">
+          {numbers.map((n) => (
+            <div key={n.label} className="px-2 text-center sm:px-6">
+              <dd className="text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">{n.value}</dd>
+              <dt className="mx-auto mt-2 max-w-[13rem] text-xs leading-snug text-white/55 sm:text-sm">{n.label}</dt>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-16 border-t border-white/10 pt-8 text-center">
+          <p className="text-sm text-white/45">Channels and brands we've worked with</p>
+          <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-9 gap-y-3">
+            {clients.map((c) => (
+              <li key={c.name} className="text-lg font-semibold tracking-tight text-white/60 sm:text-xl">
+                {c.logo ? <img src={c.logo} alt={c.name} loading="lazy" className="h-7 w-auto opacity-70 brightness-0 invert" /> : c.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 4 + 5. Work: long form and short form, side by side ---------- */
+
+function Work() {
+  return (
+    <section id="work" className={`${wrap} scroll-mt-20 py-20 sm:py-28`}>
+      <Reveal className="max-w-2xl">
+        <Eyebrow>Work</Eyebrow>
+        <H2 className="mt-3">Videos people chose to watch.</H2>
+        <p className="mt-4 text-lg leading-relaxed text-nc-muted">Long videos that build trust, and short ones that bring people to them.</p>
+      </Reveal>
+
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="min-w-0 lg:col-span-8">
+          <h3 className="mb-5 text-sm font-medium uppercase tracking-[0.12em] text-nc-muted">Long form</h3>
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2">
+            {longForm.map((v) => (
+              <Reveal as="li" key={v.youtubeId}>
+                <LongCard video={v} />
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+        <div className="min-w-0 lg:col-span-4">
+          <h3 className="mb-5 text-sm font-medium uppercase tracking-[0.12em] text-nc-muted">Short form</h3>
+          {/* Phones: a sideways scrolling row. Large screens: a column beside the long-form grid. */}
+          <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-x-4 lg:gap-y-7 lg:overflow-visible lg:px-0">
+            {shortForm.map((s) => (
+              <li key={s.youtubeId ?? s.url} className="w-[46%] shrink-0 snap-start sm:w-[30%] lg:w-auto">
+                <ShortCard short={s} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <InfiniteLoops />
+    </section>
+  );
+}
+
+function LongCard({ video }: { video: Video }) {
+  const ch = channelOf(video.channel);
+  return (
+    <a href={yt(video.youtubeId)} target="_blank" rel="noopener noreferrer" className="group block">
+      <div className="relative aspect-video overflow-hidden rounded-[var(--nc-radius)] bg-nc-soft">
+        <img
+          src={thumb(video.youtubeId)}
+          alt=""
+          width={1280}
+          height={720}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+        <PlayBadge />
+      </div>
+      <p className="mt-3 line-clamp-2 text-[17px] font-medium leading-snug">{video.title}</p>
+      <p className="mt-1 text-[15px] text-nc-muted">
+        <span className="font-semibold text-nc-ink">{compact(video.views)} views</span> · {ch?.name}
+      </p>
+    </a>
+  );
+}
+
+function ShortCard({ short }: { short: Short }) {
+  const ch = channelOf(short.channel);
+  const href = short.youtubeId ? `https://www.youtube.com/shorts/${short.youtubeId}` : short.url!;
+  const src = short.image ?? `https://i.ytimg.com/vi/${short.youtubeId}/oardefault.jpg`;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="group block">
+      <div className="relative aspect-[9/16] overflow-hidden rounded-[var(--nc-radius)] bg-nc-soft">
+        <img
+          src={src}
+          alt=""
+          width={540}
+          height={960}
+          loading="lazy"
+          decoding="async"
+          // A few Shorts have no vertical thumbnail; fall back to the standard one, cropped.
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (short.youtubeId && !img.src.includes("hqdefault")) img.src = `https://i.ytimg.com/vi/${short.youtubeId}/hqdefault.jpg`;
+          }}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 pt-10 text-white">
+          <p className="text-lg font-semibold leading-none">{compact(short.views)}</p>
+          <p className="mt-1 text-xs text-white/75">views on {short.platform}</p>
+        </div>
+      </div>
+      <p className="mt-2.5 line-clamp-2 text-sm font-medium leading-snug">{short.title}</p>
+      <p className="mt-0.5 text-sm text-nc-muted">{ch?.name}</p>
+    </a>
+  );
+}
+
+function PlayBadge() {
+  return (
+    <span className="absolute bottom-3 left-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-nc-ink opacity-0 transition-opacity group-hover:opacity-100">
+      <Play className="ml-0.5 h-4 w-4 fill-current" />
+    </span>
+  );
+}
+
+function InfiniteLoops() {
+  const ch = channelOf(infiniteLoops.channel)!;
+  return (
+    <Reveal className="mt-20 rounded-[calc(var(--nc-radius)*1.5)] bg-nc-soft p-6 sm:p-10">
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="text-sm font-medium uppercase tracking-[0.12em] text-nc-muted">Weekly interview show</p>
+          <h3 className="mt-3 text-3xl font-semibold tracking-[-0.03em]">{ch.name}</h3>
+          <p className="mt-1 text-[15px] font-semibold">{compact(ch.subscribers)} subscribers</p>
+          <p className="mt-4 leading-relaxed text-nc-muted">{infiniteLoops.line}</p>
+          <a href={ch.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1 text-[15px] font-medium underline decoration-nc-line underline-offset-4 hover:decoration-nc-ink">
+            Visit the channel <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+        <div className="lg:col-span-7">
+          <ul className="grid grid-cols-3 gap-3">
+            {infiniteLoops.episodes.map((e) => (
+              <li key={e.youtubeId}>
+                <a href={yt(e.youtubeId)} target="_blank" rel="noopener noreferrer" className="group block" title={e.title}>
+                  <div className="relative aspect-video overflow-hidden rounded-xl bg-white">
+                    <img src={thumb(e.youtubeId)} alt={e.title} width={640} height={360} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {infiniteLoops.comments.map((c) => (
+              <figure key={c.text} className="rounded-xl bg-white p-5">
+                <blockquote className="text-[15px] leading-relaxed">“{c.text}”</blockquote>
+                <figcaption className="mt-3 text-sm text-nc-muted">
+                  YouTube comment on{" "}
+                  <a href={yt(c.youtubeId)} target="_blank" rel="noopener noreferrer" className="underline decoration-nc-line underline-offset-4 hover:text-nc-ink">
+                    {c.on}
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+/* ---------- 6. Case study ---------- */
+
+function CaseStudy() {
+  const bm = breakingMoney;
+  return (
+    <section aria-label="Case study" className={`${wrap} pb-20 sm:pb-28`}>
+      <Reveal>
+        <Link to={bm.link} className="group grid items-center gap-10 overflow-hidden rounded-[calc(var(--nc-radius)*1.5)] border border-nc-line p-6 transition-colors hover:border-nc-ink sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+          <div>
+            <p className="text-sm font-medium text-nc-accent">Case study · Breaking Money · {bm.label}</p>
+            <h3 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[2.6rem]">{bm.headline}</h3>
+            <p className="mt-4 max-w-lg text-lg leading-relaxed text-nc-muted">{bm.text}</p>
+            {bm.stats.length > 0 && (
+              <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6">
+                {bm.stats.map((s) => (
+                  <div key={s.label}>
+                    <dd className="text-4xl font-semibold tracking-[-0.03em]">{s.value}</dd>
+                    <dt className="mt-1 text-sm text-nc-muted">{s.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <ul className="mt-8 flex flex-wrap gap-2">
+              {bm.facts.map((f) => (
+                <li key={f} className="rounded-full bg-nc-accent-soft px-3 py-1.5 text-sm font-medium text-nc-accent">
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <span className="mt-8 inline-flex items-center gap-1.5 text-[15px] font-medium">
+              Read the case study <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </span>
+          </div>
+          <ul className="grid grid-cols-3 gap-3 self-center">
+            {bm.pieces.map((p) => (
+              <li key={p.image}>
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  width={720}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/5] w-full rounded-xl object-cover ring-1 ring-black/5"
+                />
+                <p className="mt-2.5 text-[15px] font-semibold leading-none">{p.views}</p>
+                <p className="mt-1 text-xs text-nc-muted">{p.title}</p>
+              </li>
+            ))}
+          </ul>
+        </Link>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ---------- 7. Testimonial ---------- */
+// Hidden on the live site until the video file is added in content.ts.
+
+function Testimonial() {
+  const t = testimonial;
+  if (!t.videoUrl && !import.meta.env.DEV) return null;
+  return (
+    <section aria-label="Testimonial" className="border-t border-nc-line bg-nc-soft">
+      <div className={`${wrap} py-20 sm:py-28`}>
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <Eyebrow>In their words</Eyebrow>
+          <div className="mt-8 overflow-hidden rounded-[calc(var(--nc-radius)*1.5)] bg-white">
+            {t.videoUrl ? (
+              <video src={t.videoUrl} poster={t.poster || undefined} controls preload="none" playsInline className="aspect-video w-full bg-black" />
+            ) : (
+              <div className="flex aspect-video flex-col items-center justify-center gap-2 border-2 border-dashed border-nc-line text-nc-muted">
+                <Play className="h-8 w-8" />
+                <p className="text-sm">Video coming soon (only visible in local previews)</p>
+              </div>
+            )}
+          </div>
+          <p className="mt-5 font-semibold">{t.name}</p>
+          <p className="text-[15px] text-nc-muted">{t.role}</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 8. Process ---------- */
+
+function Process() {
+  return (
+    <section id="process" className={`${wrap} scroll-mt-20 py-20 sm:py-28`}>
+      <Reveal className="max-w-2xl">
+        <Eyebrow>Process</Eyebrow>
+        <H2 className="mt-3">How it works</H2>
+      </Reveal>
+      <ol className="mt-12 grid gap-px overflow-hidden rounded-[var(--nc-radius)] border border-nc-line bg-nc-line sm:grid-cols-2 lg:grid-cols-4">
+        {process.steps.map((s, i) => (
+          <Reveal as="li" key={s.title} className="bg-white p-6 sm:p-8">
+            <p className="text-sm font-medium text-nc-accent">{String(i + 1).padStart(2, "0")}</p>
+            <h3 className="mt-6 text-xl font-semibold tracking-tight">{s.title}</h3>
+            <p className="mt-2 leading-relaxed text-nc-muted">{s.text}</p>
+          </Reveal>
+        ))}
+      </ol>
+      <p className="mt-8 text-lg font-medium">{process.note}</p>
+    </section>
+  );
+}
+
+/* ---------- 9. FAQ ---------- */
+
+function Faq() {
+  return (
+    <section id="faq" className="border-t border-nc-line">
+      <div className={`${wrap} grid gap-10 py-20 sm:py-28 lg:grid-cols-12`}>
+        <Reveal className="lg:col-span-4">
+          <H2>Questions</H2>
+        </Reveal>
+        <div className="lg:col-span-8">
+          {faqs.map((f) => (
+            <details key={f.q} className="group border-b border-nc-line py-5 first:pt-0">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span aria-hidden className="text-2xl font-light text-nc-muted transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 max-w-2xl leading-relaxed text-nc-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 10. Final CTA ---------- */
+
+function FinalCta() {
+  const calendly = `${contact.calendly}?embed_type=Inline&embed_domain=nucleuscreate.in&hide_gdpr_banner=1&background_color=ffffff&primary_color=15803d`;
+  return (
+    <section id="book" className="scroll-mt-16 bg-nc-dark text-white">
+      <div className={`${wrap} py-20 sm:py-28`}>
+        <Reveal className="max-w-2xl">
+          <h2 className="text-[2.2rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl">Let's grow your channel.</h2>
+          <p className="mt-4 text-lg text-white/65">Pick a time for a 30-minute call. Pricing depends on volume, and we'll share it on the call.</p>
+        </Reveal>
+        <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-12">
+          <div className="overflow-hidden rounded-[var(--nc-radius)] bg-white">
+            <iframe src={calendly} title="Book a call with Nucleus" loading="lazy" className="h-[700px] w-full" />
+          </div>
+          <div>
+            <h3 className="text-2xl font-semibold tracking-tight">Prefer to write? Tell us about your channel.</h3>
+            <p className="mb-8 mt-2 text-white/60">We'll reply by email.</p>
+            <LeadForm />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

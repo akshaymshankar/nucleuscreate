@@ -1,28 +1,45 @@
 {
-  "rewrites": [
+  "redirects": [
     {
       "source": "/podcasts",
-      "destination": "/podcasts/index.html"
-    },
-    {
-      "source": "/motion-graphics",
-      "destination": "/motion-graphics/index.html"
-    },
-    {
-      "source": "/clipping",
-      "destination": "/clipping/index.html"
-    },
-    {
-      "source": "/services/ai-video-strategy",
-      "destination": "/services/ai-video-strategy/index.html"
-    },
-    {
-      "source": "/case-studies/breaking-money",
-      "destination": "/case-studies/breaking-money/index.html"
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/agencies",
-      "destination": "/agencies/index.html"
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/clipping",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/motion-graphics",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/services/ai-video-strategy",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/services",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ai-video-strategy",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/case-studies/breaking-money",
+      "destination": "/case-studies/breaking-money/index.html"
     },
     {
       "source": "/(.*)",

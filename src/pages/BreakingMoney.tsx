@@ -1,5 +1,5 @@
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
+import SiteFooter from "@/components/home/SiteFooter";
+import SiteNav from "@/components/home/SiteNav";
 import { CtaLink } from "@/components/site/Buttons";
 import { container, lightPage, PageHero, Section, SectionHeading } from "@/components/site/Section";
 import { CardGrid } from "@/components/site/ServiceBlocks";
@@ -36,7 +36,7 @@ const youtube = [
 
 const services = [
   { title: "Shooting", text: "Our team films the creators for the daily reels and the long-form videos." },
-  { title: "Editing", text: "Every piece is cut by our editors, with Anush overseeing each one." },
+  { title: "Editing", text: "Every piece is cut by our editors." },
   { title: "Hooks and on-screen text", text: "The opening line and the text on screen, built to stop the scroll in the first second." },
   { title: "Thumbnails and covers", text: "Covers for reels and carousels, and thumbnails for YouTube." },
   { title: "2+ reels a day", text: "Daily short-form for Instagram, YouTube and Facebook, every day." },
@@ -128,7 +128,7 @@ export default function BreakingMoney() {
 
   return (
     <div className={lightPage}>
-      <Navbar />
+      <SiteNav overDark />
       <main>
         <PageHero
           eyebrow="Case study"
@@ -159,7 +159,7 @@ export default function BreakingMoney() {
           </ul>
           <p className="mt-8 max-w-3xl text-lg leading-relaxed text-neutral-600">
             Breaking Money (<a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-neutral-950 underline underline-offset-4 hover:text-[#178a3c]">@its.breaking.money</a>) is a finance and money explainer channel on Instagram, YouTube and Facebook, run by two creators. Our team handles
-            scripting support, shooting and editing, and Anush oversees every piece. It passed 100,000 Instagram followers on 5 Nov 2026, under 6 months after launch,
+            scripting support, shooting and editing. It passed 100,000 Instagram followers on 5 Nov 2026, under 6 months after launch,
             and is now at 110K+ (20 Nov 2026).
           </p>
         </Section>
@@ -228,13 +228,13 @@ export default function BreakingMoney() {
         <section className="bg-[#050505] text-white">
           <div className={`${container} py-24 text-center sm:py-32`}>
             <h2 className="mx-auto max-w-2xl font-heading text-3xl font-semibold leading-[1.08] tracking-[-0.025em] sm:text-5xl">
-              Need ad creatives that people actually watch? Let's talk.
+              Want this kind of growth on YouTube? Let's talk.
             </h2>
             <CtaLink href={CALENDLY_URL} variant="light" className="mt-10">Book a call</CtaLink>
           </div>
         </section>
       </main>
-      <Footer hideServices={["/services/ai-video-strategy"]} />
+      <SiteFooter />
     </div>
   );
 }

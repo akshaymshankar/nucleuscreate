@@ -19,8 +19,8 @@ import {
   Clock,
   Send,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteNav from "@/components/home/SiteNav";
+import SiteFooter from "@/components/home/SiteFooter";
 
 export default function PrivacyPolicy() {
   const [activeSection, setActiveSection] = useState<string>("leads-usage");
@@ -57,7 +57,7 @@ export default function PrivacyPolicy() {
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "customer service",
-          "email": "hello@nucleuscreate.in",
+          "email": "nucleuscreates@gmail.com",
         },
       },
     });
@@ -99,7 +99,7 @@ export default function PrivacyPolicy() {
 
   return (
     <div className="min-h-screen bg-[#0B0A0D] text-[#F5F3EF] selection:bg-primary/30 selection:text-white font-body antialiased flex flex-col">
-      <Navbar />
+      <SiteNav />
 
       <main className="flex-grow pt-32 pb-24 sm:pb-32 relative overflow-hidden">
         {/* Subtle Ambient Background Grid & Radial Glow */}
@@ -237,7 +237,7 @@ export default function PrivacyPolicy() {
                   </div>
                   <div className="mt-4 pt-3 border-t border-white/10 flex items-center gap-2 text-[11px] font-mono text-primary">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Official Sender: hello@nucleuscreate.in</span>
+                    <span>Official Sender: nucleuscreates@gmail.com</span>
                   </div>
                 </div>
 
@@ -280,10 +280,10 @@ export default function PrivacyPolicy() {
               {/* Instant Opt-Out Notice */}
               <div className="mt-6 p-4 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
                 <span className="text-white/80">
-                  <strong className="text-white font-semibold">Immediate Opt-Out Freedom:</strong> You can request to stop receiving messages at any point simply by replying <code className="px-1.5 py-0.5 rounded bg-black/60 font-mono text-primary text-xs">STOP</code> on WhatsApp or emailing <code className="px-1.5 py-0.5 rounded bg-black/60 font-mono text-white text-xs">hello@nucleuscreate.in</code>.
+                  <strong className="text-white font-semibold">Immediate Opt-Out Freedom:</strong> You can request to stop receiving messages at any point simply by replying <code className="px-1.5 py-0.5 rounded bg-black/60 font-mono text-primary text-xs">STOP</code> on WhatsApp or emailing <code className="px-1.5 py-0.5 rounded bg-black/60 font-mono text-white text-xs">nucleuscreates@gmail.com</code>.
                 </span>
                 <a
-                  href="mailto:hello@nucleuscreate.in?subject=Data%20Opt-Out%20Request"
+                  href="mailto:nucleuscreates@gmail.com?subject=Data%20Opt-Out%20Request"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium text-xs transition-colors shrink-0"
                 >
                   <Mail className="w-3 h-3 text-primary" />
@@ -574,11 +574,11 @@ export default function PrivacyPolicy() {
 
                 <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
                   <a
-                    href="mailto:hello@nucleuscreate.in?subject=Privacy%20%26%20Data%20Inquiry"
+                    href="mailto:nucleuscreates@gmail.com?subject=Privacy%20%26%20Data%20Inquiry"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-black font-heading font-bold text-sm tracking-normal hover:brightness-105 active:scale-[0.98] transition-all shadow-md shadow-primary/20"
                   >
                     <Mail className="w-4 h-4" />
-                    <span>hello@nucleuscreate.in</span>
+                    <span>nucleuscreates@gmail.com</span>
                   </a>
                 </div>
 
@@ -591,7 +591,7 @@ export default function PrivacyPolicy() {
         </div>
       </main>
 
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }

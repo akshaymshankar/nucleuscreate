@@ -4,13 +4,12 @@ export const SITE_URL = "https://nucleuscreate.in";
 export const SITE_NAME = "Nucleus";
 
 export const CALENDLY_URL = "https://calendly.com/nucleuscreates/30min";
-export const EMAIL = "hello@nucleuscreate.in";
+export const EMAIL = "nucleuscreates@gmail.com";
 
 // Brand enquiries from the AI video page are emailed here.
 export const BRAND_ENQUIRY_EMAIL = "anush@nucleuscreate.in";
 
-// TODO(linkedin): paste the LinkedIn company page URL. The footer link stays hidden until this is set.
-export const LINKEDIN_URL = "";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/anush-karthikeyan-40762a21a/";
 
 // Google Apps Script webhook that writes form submissions to the leads sheet.
 // Override with VITE_LEAD_WEBHOOK_URL in .env if the deployment changes.
@@ -20,6 +19,6 @@ export const LEAD_WEBHOOK_URL =
 
 export const STUDIO_LINE = "Studio based in Bangalore, working US and UK hours.";
 
-export const DEFAULT_TITLE = "Nucleus | Podcast Editing, Motion Graphics and AI Video Studio";
+export const DEFAULT_TITLE = "Nucleus | YouTube growth for founders and experts";
 export const DEFAULT_DESCRIPTION =
-  "Podcast editing, motion graphics, AI video and clipping from one fixed team working US and UK hours.";
+  "We grow YouTube channels for founders and experts. Strategy, editing, titles and thumbnails. Book a call.";

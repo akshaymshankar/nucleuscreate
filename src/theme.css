@@ -1,0 +1,110 @@
+/*
+  Nucleus theme. The one place for the site's colours and fonts.
+  Tailwind reads these through the `nc` colours and `font-sans` in tailwind.config.ts,
+  so changing a value here changes it everywhere.
+*/
+:root {
+  /* Colours */
+  --nc-bg: #ffffff; /* page background */
+  --nc-soft: #f5f5f4; /* cards, panels, inputs */
+  --nc-line: #e7e5e4; /* borders and dividers */
+  --nc-ink: #0c0a09; /* headings and body text */
+  --nc-muted: #57534e; /* secondary text (passes contrast on white and soft) */
+  --nc-accent: #15803d; /* the one accent: small highlights and focus rings */
+  --nc-accent-soft: #dcfce7; /* tinted backgrounds behind accent text */
+  --nc-dark: #0c0a09; /* the dark band (final CTA) */
+
+  /* Font */
+  --nc-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout */
+  --nc-max: 1200px;
+  --nc-radius: 16px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle fade-in for sections. Added by <Reveal>; does nothing for reduced motion. */
+.nc-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.nc-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nc-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Dark hero ---------- */
+:root {
+  --nc-hero: #060806; /* hero background */
+  --nc-glow: 37, 194, 85; /* Nucleus green, as RGB, for the hero glow */
+}
+
+.nc-glow {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.nc-glow-a {
+  width: max(75vw, 620px);
+  height: max(75vw, 620px);
+  left: -18vw;
+  top: min(-42vw, -300px);
+  background: radial-gradient(closest-side, rgba(var(--nc-glow), 0.5), rgba(var(--nc-glow), 0.12) 55%, transparent);
+  animation: nc-drift-a 22s ease-in-out infinite alternate;
+}
+.nc-glow-b {
+  width: max(70vw, 600px);
+  height: max(70vw, 600px);
+  right: -22vw;
+  bottom: min(-38vw, -280px);
+  background: radial-gradient(closest-side, rgba(16, 122, 64, 0.6), rgba(16, 122, 64, 0.14) 55%, transparent);
+  animation: nc-drift-b 26s ease-in-out infinite alternate;
+}
+@keyframes nc-drift-a {
+  to {
+    transform: translate(14vw, 10vw) scale(1.15);
+  }
+}
+@keyframes nc-drift-b {
+  to {
+    transform: translate(-12vw, -8vw) scale(1.1);
+  }
+}
+
+.nc-float {
+  animation: nc-float 9s ease-in-out infinite alternate;
+}
+@keyframes nc-float {
+  from {
+    translate: 0 -8px;
+  }
+  to {
+    translate: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-glow,
+  .nc-float {
+    animation: none;
+  }
+}
