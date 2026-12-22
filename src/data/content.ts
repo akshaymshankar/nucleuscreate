@@ -60,7 +60,7 @@ export type Video = {
 
 export const longForm: Video[] = [
   // Tharun Kumar documentaries, picked by Anush on 22 Dec 2026.
-  { youtubeId: "lWkJxNutQmQ", title: "What Happens If You Masturbate For 14 Years?", channel: "tharun", views: 774_677 }, // verify
+  { youtubeId: "BQ3BwE7kSLI", title: "If You're Ambitious But Lazy, Please Watch This", channel: "tharun", views: 465_210 }, // verify
   { youtubeId: "R8rRqHxmOgA", title: "I'm Losing My Hair At 24.", channel: "tharun", views: 599_173 }, // verify
   { youtubeId: "MEOyNBGgMyU", title: "I found out I have ADHD.", channel: "tharun", views: 481_451 }, // verify
   { youtubeId: "-DDrU-43nBs", title: "The Art of Making ₹1,00,000/Month", channel: "tharun", views: 385_858 }, // verify
